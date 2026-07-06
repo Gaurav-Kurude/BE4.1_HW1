@@ -19,7 +19,7 @@ async function readAllRestaurant(){
 
 app.get("/restaurants", async (req, res) => {
     try {
-        const restaurant = await readAllRestaurant(req.params.restaurant);
+        const restaurant = await readAllRestaurant();
         if(restaurant != 0){
             res.json(restaurant);
         } else {
@@ -43,7 +43,7 @@ async function readRestaurantByName(restaurantName){
 app.get("/restaurants/:name", async (req,res) => {
     try {
       const restaurant = await readRestaurantByName(req.params.name);
-      if(restaurant != 0){
+      if(restaurant){
         res.json(restaurant);
       } else {
         res.status(404).json({error: "Restaurant not found"});
@@ -54,26 +54,26 @@ app.get("/restaurants/:name", async (req,res) => {
 })
 
 //  read all restaurants which offers reservations
-async function readRestaurantByReservation(){
-    try{
-      const isReservation = await Restaurant.find({reservationsNeeded: true});
-      console.log(isReservation);
-    } catch (error){
-        throw error
-    }
-}
+// async function readRestaurantByReservation(){
+//     try{
+//       const isReservation = await Restaurant.find({reservationsNeeded: true});
+//       console.log(isReservation);
+//     } catch (error){
+//         throw error
+//     }
+// }
 // readRestaurantByReservation();
 
 
 // read all restaurants which offers delivery
-async function readRestaurantByDelivery(){
-    try{
-      const isDeliveryAvailable = await Restaurant.find({isDeliveryAvailable: true});
-      console.log(isDeliveryAvailable);
-    } catch (error){
-        throw error
-    }
-}
+// async function readRestaurantByDelivery(){
+//     try{
+//       const isDeliveryAvailable = await Restaurant.find({isDeliveryAvailable: true});
+//       console.log(isDeliveryAvailable);
+//     } catch (error){
+//         throw error
+//     }
+// }
 // readRestaurantByDelivery();
 
 
@@ -90,7 +90,7 @@ async function readRestaurantByPhoneNumber(restaurantPhoneNumber){
 app.get("/restaurants/directory/:phoneNumber", async (req, res) => {
     try {
         const restaurant = await readRestaurantByPhoneNumber(req.params.phoneNumber);
-        if(restaurant != 0){
+        if(restaurant){
             res.json(restaurant);
         } else {
             res.status(404).json({error: "Restaurant not found"});
