@@ -20,7 +20,7 @@ async function readAllRestaurant(){
 app.get("/restaurants", async (req, res) => {
     try {
         const restaurant = await readAllRestaurant();
-        if(restaurant > 0){
+        if(restaurant.length > 0){
             res.json(restaurant);
         } else {
             res.status(404).json({error: "No restaurants found"});
