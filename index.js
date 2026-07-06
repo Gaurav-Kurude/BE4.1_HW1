@@ -20,7 +20,7 @@ async function readAllRestaurant(){
 app.get("/restaurants", async (req, res) => {
     try {
         const restaurant = await readAllRestaurant();
-        if(restaurant != 0){
+        if(restaurant > 0){
             res.json(restaurant);
         } else {
             res.status(404).json({error: "No restaurants found"});
@@ -114,7 +114,7 @@ async function restaurantByCuisine(restaurantCuisine){
 app.get("/restaurants/cuisine/:cuisineName", async (req, res) => {
     try {
         const restaurant = await restaurantByCuisine(req.params.cuisineName);
-        if(restaurant != 0) {
+        if(restaurant.length > 0) {
             res.json(restaurant);
         } else{
             res.json({error: "Restaurant not found"});
@@ -138,7 +138,7 @@ async function readRestaurantByLocation(restaurantLocation){
 app.get("/restaurants/location/:Location", async (req, res) => {
     try{
       const restaurant = await readRestaurantByLocation(req.params.Location);
-      if(restaurant != 0) {
+      if(restaurant.length > 0) {
           res.json(restaurant);
       } else{
           res.json({error: "Restaurant not found"});
